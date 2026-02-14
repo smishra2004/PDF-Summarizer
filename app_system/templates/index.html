@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🤖 AI Document Summarizer</h1>
+    <span class="subtitle">Powered by Flask, n8n & Ollama</span>
+
+    <!-- Upload Section -->
+    <div class="upload-box">
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <label><strong>Choose a PDF to analyze:</strong></label><br><br>
+            <input type="file" name="file" accept=".pdf" required>
+            <br>
+            <button type="submit">Upload & Generate Summary</button>
+        </form>
+    </div>
+
+    <!-- Results Section -->
+    {% if summary %}
+    <div class="results-section">
+        <h2>✅ Analysis Complete</h2>
+
+        <div class="summary-card">
+            <h3>📄 File: {{ filename }}</h3>
+            <hr>
+
+            <!-- Preserve formatting -->
+            <pre class="summary-text" id="summary-content">{{ summary }}</pre>
+
+            <a href="#" class="download-btn" id="download-link">
+                ⬇️ Download Summary (.txt)
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const summaryEl = document.getElementById("summary-content");
+        const downloadLink = document.getElementById("download-link");
+
+        if (summaryEl && downloadLink) {
+            const blob = new Blob([summaryEl.innerText], { type: "text/plain" });
+            downloadLink.href = URL.createObjectURL(blob);
+            downloadLink.download = "Summary_{{ filename }}.txt";
+        }
+    </script>
+    {% endif %}
+</div>
+
+</body>
+</html>
